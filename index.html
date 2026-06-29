@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Sweet New Beginning!</title>
+<style>
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe3e8 100%);
+    color: #634a4d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.header-square, .square, button {
+    max-width: 500px;
+    width: 85%;
+    z-index: 5;
+}
+
+.header-square, .square {
+    background: rgba(255, 255, 255, 0.78);
+    padding: 20px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(255, 117, 140, 0.15);
+    border: 2px solid #fff;
+}
+
+.square {
+    padding: 25px;
+}
+
+.header-square h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    color: #d63031;
+}
+
+.square p {
+    margin: 12px 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.square .ps-text {
+    font-size: 0.75rem;
+    color: #8c6d71;
+    margin-top: 14px;
+}
+
+.counter-box {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ff758c;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 8px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+button {
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 117, 140, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 25px rgba(255, 117, 140, 0.6);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.treat-item {
+    position: absolute;
+    bottom: -80px;
+    font-size: 3rem;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes moveUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-125vh) rotate(180deg) scale(1.3);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="header-square">
+    <h1>Take care Adelina 🍰</h1>
+</div>
+
+<div class="square">
+    <p>Wishing you lots of success in your next job 🍀</p>
+    <p>Whenever you're hungry (which is always 😋), click the button below.</p>
+    <p class="ps-text">P.S. Just don’t overdo it you might hurt your finger again, like the other day 😂</p>
+    <div class="counter-box">Treats devoured: <span id="count">0</span> 🍩</div>
+</div>
+
+<button id="trigger">Click for Treats! 🍩</button>
+
+<script>
+const treats = ['🍰', '🎂', '🧁', '🍩', '🍪', '🍨', '🍫', '🍬'];
+const btn = document.getElementById('trigger');
+const countDisplay = document.getElementById('count');
+
+let totalTreats = 0;
+let clickCount = 0;
+
+function launch(e) {
+    if (e.type === 'touchstart') e.preventDefault();
+
+    clickCount++;
+
+    if (clickCount === 1) {
+        btn.textContent = "Ouch! Careful with that finger... 👆";
+    } else if (clickCount === 3) {
+        btn.textContent = "Seriously, don't break it again! 😂";
+    } else if (clickCount === 6) {
+        btn.textContent = "Adelina, stop! Your finger! 🛑";
+    } else if (clickCount >= 10) {
+        btn.textContent = "Unstoppable hunger engine 🐷";
+    }
+
+    for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'treat-item';
+            el.textContent = treats[Math.floor(Math.random() * treats.length)];
+            el.style.left = (Math.random() * 90 + 5) + 'vw';
+            el.style.animation = 'moveUp ' + (Math.random() * 1.5 + 2.5) + 's ease-out forwards';
+
+            document.body.appendChild(el);
+
+            totalTreats++;
+            countDisplay.textContent = totalTreats;
+
+            setTimeout(() => el.remove(), 4000);
+        }, i * 60);
+    }
+}
+
+btn.addEventListener('click', launch);
+btn.addEventListener('touchstart', launch, { passive: false });
+</script>
+
+</body>
+</html>
